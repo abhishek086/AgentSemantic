@@ -1,6 +1,0 @@
-name,definition,examples
-recipient_uei,unique entity id of the grantee in SAM,RB4MK7N2P9Q3
-obligated_amount_usd,total dollars obligated to the award,1250000
-program_officer,agency staff member who manages the award,J. Alvarez
-award_status,current status of the award,OPEN|CLOSED
-period_end,date the performance period ends,03/03/2026
