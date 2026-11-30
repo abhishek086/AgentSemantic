@@ -1,0 +1,6 @@
+name,definition,examples
+uei,unique entity identifier of the grantee registered in SAM,RB4MK7N2P9Q3
+amount_obligated_thousands,amount obligated to the grant in thousands of dollars,380.0
+project_director,person who directs the project for the agency,P. Okafor
+status_cd,status code of the grant,A|C|T
+end_dt,end date of the performance period,2025-06-30
