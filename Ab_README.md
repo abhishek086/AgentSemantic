@@ -1,6 +1,6 @@
 # AgentSemantic — Column Matcher
 
-Semantic column matching tools that map fields from a **source** Excel schema to a **target** Excel schema using name similarity, definition similarity (TF-IDF), and optional LLM verification.
+Semantic column matching tools that map fields from a **source** schema to a **target** schema using name similarity, definition similarity (TF-IDF), and optional LLM verification. Both **Excel (`.xlsx`)** and **CSV (`.csv`)** files are supported.
 
 ---
 
@@ -12,14 +12,14 @@ pip install anthropic          # required only for column_matcher_llms4om.py (LL
 pip install sentence-transformers  # optional — improves retrieval in LLMs4OM matcher
 ```
 
-Both scripts expect each Excel file to have at minimum two columns:
+Both scripts accept **Excel (`.xlsx`)** and **CSV (`.csv`)** files interchangeably. Each file must have at minimum two columns:
 
 | Column header | Description |
 |---|---|
 | `column_name` | Name of the field/column |
 | `column_definition` | Human-readable description of the field |
 
-Sample files are provided in `test_data/`: `source_crm.xlsx` and `target_erp.xlsx`.
+Sample files are provided in `test_data/`: `source_crm.xlsx` and `target_erp.xlsx`. You can pass `.csv` files the same way — the file type is detected automatically from the extension.
 
 ---
 

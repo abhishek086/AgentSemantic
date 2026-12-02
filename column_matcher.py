@@ -23,6 +23,12 @@ import warnings
 warnings.filterwarnings("ignore")
 
 
+def _read_file(path: str, sheet) -> pd.DataFrame:
+    if str(path).lower().endswith(".csv"):
+        return pd.read_csv(path)
+    return pd.read_excel(path, sheet_name=sheet)
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -151,8 +157,8 @@ def match_columns(
         name_score, definition_score, numeric_score, composite_score
     """
     # -- 1. Load metadata sheets ------------------------------------------------
-    df_a = pd.read_excel(excel_a_path, sheet_name=sheet_a)
-    df_b = pd.read_excel(excel_b_path, sheet_name=sheet_b)
+    df_a = _read_file(excel_a_path, sheet_a)
+    df_b = _read_file(excel_b_path, sheet_b)
 
     for col, path in [(name_col, excel_a_path), (definition_col, excel_a_path),
                       (name_col, excel_b_path), (definition_col, excel_b_path)]:
@@ -182,8 +188,8 @@ def match_columns(
     ecf_matrix = np.zeros_like(def_matrix)
 
     if data_sheet_a is not None and data_sheet_b is not None and ecf_weight > 0:
-        data_a = pd.read_excel(excel_a_path, sheet_name=data_sheet_a)
-        data_b = pd.read_excel(excel_b_path, sheet_name=data_sheet_b)
+        data_a = _read_file(excel_a_path, data_sheet_a)
+        data_b = _read_file(excel_b_path, data_sheet_b)
 
         profiles_a = {c: _ecf_profile(data_a[c]) for c in data_a.columns}
         profiles_b = {c: _ecf_profile(data_b[c]) for c in data_b.columns}

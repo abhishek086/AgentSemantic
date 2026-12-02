@@ -39,6 +39,12 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 warnings.filterwarnings("ignore")
 
+
+def _read_file(path: str, sheet) -> pd.DataFrame:
+    if str(path).lower().endswith(".csv"):
+        return pd.read_csv(path)
+    return pd.read_excel(path, sheet_name=sheet)
+
 try:
     import anthropic as _anthropic
     _ANTHROPIC_OK = True
@@ -265,9 +271,9 @@ def match_columns_llms4om(
         "verified"  — passed LLM Module 2 check
         "retrieval" — skip_llm=True or no API key; accepted by S_ir alone
     """
-    # -- Load Excel sheets ----------------------------------------------------
-    df_a = pd.read_excel(excel_a_path, sheet_name=sheet_a)
-    df_b = pd.read_excel(excel_b_path, sheet_name=sheet_b)
+    # -- Load files (Excel or CSV) --------------------------------------------
+    df_a = _read_file(excel_a_path, sheet_a)
+    df_b = _read_file(excel_b_path, sheet_b)
 
     for col, df, path in [
         (name_col, df_a, excel_a_path),
