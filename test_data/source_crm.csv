@@ -1,0 +1,18 @@
+table_name,column_name,column_definition
+customer_profile,customer_id,Unique system-generated identifier assigned to each customer upon registration
+customer_profile,first_name,Customer's given or first name as provided at registration
+customer_profile,last_name,Customer's family name or surname
+customer_profile,email_address,Primary email address used for all customer communications and login
+customer_profile,phone_number,Customer's primary contact telephone or mobile number including country code
+customer_profile,date_of_birth,Customer's date of birth used for age verification and marketing segmentation
+customer_profile,country_code,ISO 3166-1 alpha-2 two-letter country code representing the customer's billing country
+customer_profile,account_status,"Current status of the customer account such as active, suspended, or closed"
+transactions,purchase_amount,Total monetary value of a single purchase transaction in USD before tax
+transactions,transaction_date,Calendar date on which the purchase transaction was completed and recorded
+transactions,product_category,High-level category grouping of the purchased product or service
+transactions,sales_rep_id,Employee identifier of the sales representative who processed or assisted with the sale
+transactions,discount_percent,Percentage discount applied to the transaction at the time of purchase
+transactions,payment_method,"Method of payment used by the customer such as credit card, bank transfer, or digital wallet"
+support_tickets,ticket_id,Unique reference number for a customer support request or complaint
+support_tickets,ticket_priority,"Urgency level of the support ticket classified as low, medium, high, or critical"
+support_tickets,resolution_time_hours,Number of hours taken to resolve and close the support ticket from creation
