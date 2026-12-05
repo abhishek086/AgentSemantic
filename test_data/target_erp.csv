@@ -1,0 +1,20 @@
+table_name,column_name,column_definition
+client_master,cust_ref_num,Unique reference number assigned to each client record in the ERP system
+client_master,given_name,First or given name of the client individual
+client_master,family_name,Surname or last name of the client
+client_master,contact_email,Email address used to reach the client for correspondence and notifications
+client_master,mobile_no,Client's mobile or landline telephone number for direct contact
+client_master,birth_date,Date of birth of the client used for identity and eligibility checks
+client_master,geo_region,Geographic territory or country of the client's registered business address
+client_master,client_tier,"Loyalty and spending tier assigned to the client such as bronze, silver, gold or platinum"
+order_records,order_value,"Total monetary amount of an order placed by the client, excluding applicable taxes"
+order_records,order_date,Date on which the order was confirmed and entered into the system
+order_records,item_category,Classification category for the goods or services included in the order
+order_records,account_manager_id,Staff identifier of the account manager or sales employee responsible for the order
+order_records,markdown_rate,Rate of price reduction or markdown percentage applied to the order total
+order_records,settlement_method,Financial instrument or channel through which the order was paid and settled
+incident_log,incident_ref,Unique reference code for a logged incident or service request in the ERP
+incident_log,severity_level,"Classification of an incident's severity or impact as low, medium, high, or critical"
+incident_log,resolution_duration_hrs,Total hours elapsed from incident creation until it was resolved and closed
+finance,annual_revenue,Total revenue generated from the client over a full fiscal year
+finance,contract_start_date,Date on which the service or supply contract with the client became effective
