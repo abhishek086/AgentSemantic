@@ -266,43 +266,70 @@ def match_and_save(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    import sys
+    import sys, argparse
 
-    if len(sys.argv) >= 3:
-        a_path, b_path = sys.argv[1], sys.argv[2]
-        out = sys.argv[3] if len(sys.argv) > 3 else "column_match_results.xlsx"
-        df = match_and_save(a_path, b_path, output_path=out, top_n=3)
+    parser = argparse.ArgumentParser(
+        description="ECF-based semantic column matcher",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument("source",       nargs="?", help="Source CSV/Excel file")
+    parser.add_argument("target",       nargs="?", help="Target CSV/Excel file")
+    parser.add_argument("output",       nargs="?", default="column_match_results.xlsx",
+                        help="Output Excel file path")
+    parser.add_argument("--name-col",   default="column_name",
+                        help="Header for the column-name field in both files")
+    parser.add_argument("--def-col",    default="column_definition",
+                        help="Header for the column-definition field in both files")
+    parser.add_argument("--top-n",      type=int, default=3,
+                        help="Number of best matches to return per source column")
+    parser.add_argument("--name-weight",   type=float, default=0.35,
+                        help="Weight for fuzzy name similarity score")
+    parser.add_argument("--def-weight",    type=float, default=0.65,
+                        help="Weight for TF-IDF definition similarity score")
+    args = parser.parse_args()
+
+    if args.source and args.target:
+        df = match_and_save(
+            args.source, args.target,
+            output_path=args.output,
+            name_col=args.name_col,
+            definition_col=args.def_col,
+            top_n=args.top_n,
+            name_weight=args.name_weight,
+            definition_weight=args.def_weight,
+        )
         print(df.to_string(index=False))
-    else:
-        # --- synthetic smoke test ---
-        print("Running smoke test with synthetic data...\n")
+        sys.exit(0)
 
-        import tempfile, os
+    # --- synthetic smoke test ---
+    import tempfile, os
 
-        meta_a = pd.DataFrame({
-            "column_name": ["customer_id", "purchase_amount", "transaction_date"],
-            "column_definition": [
-                "Unique identifier assigned to each customer",
-                "Total monetary value of the purchase in USD",
-                "Date when the transaction was completed",
-            ],
-        })
-        meta_b = pd.DataFrame({
-            "column_name": ["cust_id", "order_total", "txn_dt", "product_sku", "region"],
-            "column_definition": [
-                "Unique customer reference number in the system",
-                "Total value of the order including tax in US dollars",
-                "Timestamp of the completed transaction",
-                "Stock keeping unit identifier for the purchased product",
-                "Geographic sales region code",
-            ],
-        })
+    print("Running smoke test with synthetic data...\n")
 
-        with tempfile.TemporaryDirectory() as tmp:
-            a_file = os.path.join(tmp, "source.xlsx")
-            b_file = os.path.join(tmp, "target.xlsx")
-            meta_a.to_excel(a_file, index=False)
-            meta_b.to_excel(b_file, index=False)
+    meta_a = pd.DataFrame({
+        "column_name": ["customer_id", "purchase_amount", "transaction_date"],
+        "column_definition": [
+            "Unique identifier assigned to each customer",
+            "Total monetary value of the purchase in USD",
+            "Date when the transaction was completed",
+        ],
+    })
+    meta_b = pd.DataFrame({
+        "column_name": ["cust_id", "order_total", "txn_dt", "product_sku", "region"],
+        "column_definition": [
+            "Unique customer reference number in the system",
+            "Total value of the order including tax in US dollars",
+            "Timestamp of the completed transaction",
+            "Stock keeping unit identifier for the purchased product",
+            "Geographic sales region code",
+        ],
+    })
 
-            result = match_columns(a_file, b_file, top_n=3)
-            print(result.to_string(index=False))
+    with tempfile.TemporaryDirectory() as tmp:
+        a_file = os.path.join(tmp, "source.xlsx")
+        b_file = os.path.join(tmp, "target.xlsx")
+        meta_a.to_excel(a_file, index=False)
+        meta_b.to_excel(b_file, index=False)
+
+        result = match_columns(a_file, b_file, top_n=3)
+        print(result.to_string(index=False))
