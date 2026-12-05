@@ -405,12 +405,39 @@ def match_and_save_llms4om(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    import sys, os, tempfile
+    import sys, os, tempfile, argparse
 
-    if len(sys.argv) >= 3:
-        a, b = sys.argv[1], sys.argv[2]
-        out  = sys.argv[3] if len(sys.argv) > 3 else "llms4om_results.xlsx"
-        df   = match_and_save_llms4om(a, b, output_path=out, skip_llm=True)
+    parser = argparse.ArgumentParser(
+        description="LLMs4OM column matcher",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument("source",        nargs="?", help="Source CSV/Excel file")
+    parser.add_argument("target",        nargs="?", help="Target CSV/Excel file")
+    parser.add_argument("output",        nargs="?", default="llms4om_results.xlsx",
+                        help="Output Excel file path")
+    parser.add_argument("--name-col",    default="column_name",
+                        help="Header for the column-name field in both files")
+    parser.add_argument("--def-col",     default="column_definition",
+                        help="Header for the column-definition field in both files")
+    parser.add_argument("--embedder",    default="tfidf",
+                        choices=["tfidf", "sentence-bert"],
+                        help="Retriever embedder")
+    parser.add_argument("--top-k",       type=int, default=5,
+                        help="Retriever beam width")
+    parser.add_argument("--skip-llm",    action="store_true",
+                        help="Retrieval-only; skip LLM verification")
+    args = parser.parse_args()
+
+    if args.source and args.target:
+        df = match_and_save_llms4om(
+            args.source, args.target,
+            output_path=args.output,
+            name_col=args.name_col,
+            definition_col=args.def_col,
+            embedder=args.embedder,
+            top_k=args.top_k,
+            skip_llm=args.skip_llm,
+        )
         print(df.to_string(index=False))
         sys.exit(0)
 
