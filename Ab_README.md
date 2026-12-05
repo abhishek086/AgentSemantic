@@ -1,6 +1,22 @@
 # AgentSemantic — Column Matcher
 
-Semantic column matching tools that map fields from a **source** schema to a **target** schema using name similarity, definition similarity (TF-IDF), and optional LLM verification. Both **Excel (`.xlsx`)** and **CSV (`.csv`)** files are supported.
+## Purpose
+
+AgentSemantic automates the discovery of semantically equivalent columns across two different schemas — even when field names, units, or terminology differ (e.g. `uei` ↔ `recipient_uei`, `end_dt` ↔ `period_end`, `amount_obligated_thousands` ↔ `obligated_amount_usd`).
+
+This is a core problem in **data integration, ETL pipelines, and schema alignment**, where source and target systems often use different naming conventions for the same real-world concept. Manual mapping is slow and error-prone at scale; AgentSemantic uses a two-stage AI pipeline to do it automatically:
+
+1. **Retrieval stage** — TF-IDF or sentence-BERT cosine similarity shortlists the most likely candidate matches for each source column.
+2. **LLM verification stage** (optional) — Claude reads the column name and definition of each candidate pair and confirms whether they represent the same real-world attribute, returning a confidence score.
+
+The result is a one-to-one mapping table with scores, ready for review or downstream automation.
+
+**Two matchers are provided:**
+
+| Script | Approach | Best for |
+|---|---|---|
+| `column_matcher.py` | TF-IDF + fuzzy name + optional ECF numeric profiling | Exploratory matching, ranked shortlists |
+| `column_matcher_llms4om.py` | LLMs4OM pipeline (arXiv 2404.10317) — retrieval + LLM verifier | High-precision one-to-one mapping |
 
 ---
 
@@ -114,25 +130,53 @@ Implements the two-module pipeline from [arXiv 2404.10317](https://arxiv.org/abs
 ### Quick smoke test (no API key needed)
 
 ```bash
-python column_matcher_llms4om.py
+python3 column_matcher_llms4om.py
 ```
 
 Runs retrieval-only mode (Module 2 LLM calls skipped) with synthetic data.
 
-### Match two Excel files (retrieval-only, no API key)
+### Match two files — retrieval only, no API key (default column headers)
 
 ```bash
-python column_matcher_llms4om.py source_crm.xlsx target_erp.xlsx
+python3 column_matcher_llms4om.py source_crm.xlsx target_erp.xlsx
 ```
 
 Saves results to `llms4om_results.xlsx`.
+
+### Match `fields_dcs.csv` against `fields_dha.csv` (custom column headers)
+
+These files use `name` and `definition` headers instead of the defaults:
+
+```bash
+python3 column_matcher_llms4om.py \
+    fields_dcs.csv fields_dha.csv llms4om_dcs_dha_results.xlsx \
+    --name-col name \
+    --def-col definition \
+    --skip-llm
+```
 
 ### Match with LLM verification (requires Anthropic API key)
 
 ```bash
 export ANTHROPIC_API_KEY="sk-ant-..."
-python column_matcher_llms4om.py source_crm.xlsx target_erp.xlsx results.xlsx
+python3 column_matcher_llms4om.py \
+    fields_dcs.csv fields_dha.csv llms4om_dcs_dha_results.xlsx \
+    --name-col name \
+    --def-col definition
 ```
+
+### All CLI flags
+
+| Flag | Default | Description |
+|---|---|---|
+| `source` | *(required)* | Source CSV or Excel file |
+| `target` | *(required)* | Target CSV or Excel file |
+| `output` | `llms4om_results.xlsx` | Output Excel file path |
+| `--name-col` | `column_name` | Header for column names in both files |
+| `--def-col` | `column_definition` | Header for column definitions in both files |
+| `--embedder` | `tfidf` | `tfidf` or `sentence-bert` |
+| `--top-k` | `5` | Retriever beam width (candidates per source column) |
+| `--skip-llm` | off | Skip LLM verification, use retrieval scores only |
 
 ### Use as a Python module
 
