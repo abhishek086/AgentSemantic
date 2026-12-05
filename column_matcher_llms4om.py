@@ -1,7 +1,6 @@
 """
 LLMs4OM-style column matcher — arXiv 2404.10317
 "LLMs4OM: Matching Ontologies with Large Language Models"
-Giglou, D'Souza & Auer (2024)
 
 Adaptation for schema / column matching:
   Concept  → Data column  (name + definition)
