@@ -1,0 +1,6 @@
+left,right,score,decision,runner_up
+recipient_uei,uei,0.894,ACCEPT,status_cd
+period_end,end_dt,0.834,ACCEPT,project_director
+obligated_amount_usd,amount_obligated_thousands,0.672,REVIEW,uei
+program_officer,project_director,0.445,NO_MATCH,uei
+award_status,status_cd,0.283,NO_MATCH,end_dt
