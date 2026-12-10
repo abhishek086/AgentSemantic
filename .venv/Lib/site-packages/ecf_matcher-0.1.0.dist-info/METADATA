@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: ecf-matcher
+Version: 0.1.0
+Summary: Semantic field matching with an Embedding Comparison Function (ECF)
+Requires-Python: >=3.9
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scipy
+Requires-Dist: scikit-learn
+Provides-Extra: sbert
+Requires-Dist: sentence-transformers; extra == "sbert"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

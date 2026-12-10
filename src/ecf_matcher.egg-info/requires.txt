@@ -1,0 +1,10 @@
+numpy
+pandas
+scipy
+scikit-learn
+
+[dev]
+pytest
+
+[sbert]
+sentence-transformers

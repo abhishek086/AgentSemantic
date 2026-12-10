@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+src/ecf_matcher/__init__.py
+src/ecf_matcher/cli.py
+src/ecf_matcher/ecf.py
+src/ecf_matcher/embedders.py
+src/ecf_matcher/matcher.py
+src/ecf_matcher/text.py
+src/ecf_matcher.egg-info/PKG-INFO
+src/ecf_matcher.egg-info/SOURCES.txt
+src/ecf_matcher.egg-info/dependency_links.txt
+src/ecf_matcher.egg-info/entry_points.txt
+src/ecf_matcher.egg-info/requires.txt
+src/ecf_matcher.egg-info/top_level.txt
+tests/test_ecf.py
