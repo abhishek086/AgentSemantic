@@ -1,0 +1,88 @@
+name,definition,examples
+source_department,Abbreviation of the agency holding this row,DCS
+grant_number,Grant number assigned by the Department of Community Support at award time,HCS-24-0988|HCS-24-0215|HCS-24-1102
+fy,"Fiscal year, by federal calendar, the grant belongs to",2024|2023|2025
+instrument,"Kind of assistance instrument, coded, under which the grant was issued",G|CA
+assistance_listing,Assistance listing number identifying the funding program,99.058|99.071|99.090
+program_title,Name of the program that provides the grant's funding,Community Emergency Services|Family Stability Services|Homeless Outreach
+abstract,Brief description of the project the grant supports,Case management for families in transition|Housing stability coaching|Street outreach and shelter placement
+uei,SAM-issued unique entity ID that identifies the grantee organization,S89EM6REVR4J|SLM2UKQ6W75X|MVLGS61CUG7L
+grantee_name,Official name under which the grantee is registered,"City of Salem, County Housing Authority|City of Rockport, Housing and Redevelopment Authority|City of Beacon, County Housing Authority"
+grantee_category,Classification code for the kind of organization the grantee is,NP-501c3|LOCAL-GOV|TRIBAL
+ein,Employer ID number (EIN) the grantee files taxes under,98-2999482|98-8101870|98-7714701
+street,"Street portion of the grantee's address, which may include a suite or unit",1003 Liberty Place|7143 North Washington Avenue|6445 South Pine Drive
+city,Name of the city where the grantee is located,Newport|Jasper|Oxford
+st,State or territory code for the grantee's location,TX|OH|CA
+postal,"Postal code of the grantee address, five digits",43819|15469|35913
+county_name,"County in which the grantee is located, given by name",Scott|Clay|Montgomery
+district,Number of the congressional district the grantee sits in,AL|01|06
+grantee_contact_first,First name of the grantee's primary contact person,Bianca|Curtis|Farah
+grantee_contact_last,Surname of the grantee's primary contact person,Ostrander|Wexler|Kim
+email_addr,Contact email for the grantee's primary contact person,N.Zimmer@burlingtonvalleytha.example|S.Kim@warrencgl.example|I.Ostrander@granitepointfsc.example
+phone_num,Phone number for the grantee's primary contact,3145550128|6145550170|4015550173
+sam_reg,Flag showing whether the grantee held an active SAM registration when the data was pulled,Y|N|U
+award_dt,Day the grant was officially awarded; date format YYYY-MM-DD,2023-09-05|2023-07-09|2025-01-20
+start_dt,Date the grant's performance period begins; date format YYYY-MM-DD,2025-01-01|2025-05-01|2024-06-01
+end_dt,Date on which the grant's performance period ends; date format YYYY-MM-DD,2025-12-31|2024-11-30|2024-10-31
+status_cd,Status code showing where the grant currently stands,C|A|T
+amount_obligated_thousands,Federal dollars committed to the grant in total; reported in thousands of US dollars,40.0|190.0|259.5
+outlays_thousands,Cumulative payments made against the grant up to now; reported in thousands of US dollars,190.0|169.0|40.0
+cost_share_pct,Grantee's committed cost match expressed as a percent; the base it applies to is not stated in the source; stored as a percent number,10.0|0.0|15.0
+indirect_pct,Rate at which indirect costs are charged on the grant; stored as a percent number,10.0|10.5|12.0
+award_basis,Code indicating the method by which the grant was awarded,C|F|S
+amendments,How many times the grant has been amended,0|1|2
+closed_date,Date on which the grant was closed; date format YYYY-MM-DD,2026-09-18|2026-09-29|2025-09-09
+status_reason_cd,Code giving the cause of a grant's termination,T02|T01|T03
+project_state,State where the grant-funded work is carried out,TX|OH|CA
+tas_code,Treasury account code that finances the grant,087 2024 2026 0220 000|087 2023 2025 0220 000|087 2025 2027 0222 000
+object_class,OMB object class under which the grant's spending is classified,410
+program_activity,Program and activity line in the budget for the grant,CS-14|CS-18|CS-31
+cost_ctr,Cost center within the agency charged for the grant,CS3300|CS3320|CS3500
+availability_end,End of the period during which the grant funds remain available; date format YYYY-MM-DD,2026-09-30|2025-09-30|2024-09-30
+payee_id,Identifier of the payee record used to pay the grantee,0066110|0177375|0150268
+po_num,Purchase-order style document number recording the grant obligation,PO-24-0988|PO-24-0215|PO-24-1102
+project_director,Agency person who directs and oversees the grant,P. Okafor|D. O'Brien|D. Nguyen
+pd_staff_no,Staff number belonging to the grant's project director,0048160|0048197|0046110
+pd_email,Agency email address of the project director,p.okafor@dcs.example|d.obrien@dcs.example|h.moreno@dcs.example
+create_ts,Time at which the record was originally entered in the source system; Unix epoch timestamp,1684258380|1702409520|1673129220
+last_mod_ts,Time the record was last modified in the source system; Unix epoch timestamp,1794402240|1794433740|1794422040
+website,URL of the grantee's public website,http://riverbendha.example|http://northfieldhara.example|WWW.CROSSROADSHARA.EXAMPLE
+aor_first,First name of the official authorized to sign for the grantee,Daniel|Gloria|Isaac
+aor_last,Surname of the official authorized to sign for the grantee,Mercer|Hale|Ellis
+sam_exp_dt,Expiration date of the grantee's SAM registration; date format YYYY-MM-DD,2028-08-23|2027-04-27|2028-08-04
+fiscal_yr_end,Month the grantee's own fiscal year finishes,Jun-30|Dec-31|Sep-30
+project_name,Name of the project that the grant supports,Southgate Emergency Services FY2024|Riverbend Emergency Services FY2024|Georgetown Family Case Management FY2025
+foa_number,Funding announcement under which the grant was issued,DCS-FOA-24-005|DCS-FOA-25-001|DCS-FOA-24-019
+application_dt,Date the grantee's application was received by the agency; date format YYYY-MM-DD,2023-04-28|2023-02-09|2023-08-26
+sub_flag,Flag marking the grantee as a subrecipient rather than a prime recipient,N|Y
+renewal_cd,Code showing whether the grant is new or a renewal or supplement,0|1|2
+predecessor_grant,Grant that came before this one and that this grant continues,HCS-23-0128|HCS-21-0824|HCS-25-1880
+service_category,Category of service that the grant mainly funds,EMS|CMG|OUT
+pay_mode,Mode by which the grantee receives payment,R|A|C
+reporting_cycle,Reporting schedule the grantee must follow,Q|A|S
+closeout_cd,Stage reached in closing out the grant,C|N|P
+total_project_thousands,Full project cost: the federal grant plus the grantee's matching funds; reported in thousands of US dollars,190.0|170.0|101.2
+remaining_thousands,Amount of obligated money still unspent on the grant; reported in thousands of US dollars,0.0|6.2|13.8
+deob_thousands,Money taken back from the grant's obligation after it was committed; reported in thousands of US dollars,0.0|11.0|4.2
+pgm_income_thousands,Program income generated by the grantee from the grant-funded work; reported in thousands of US dollars,0.0|1.2|2.0
+indirect_basis,Costs on which the indirect charge is calculated,MTDC|TDC|DM
+fund_cd,Code for the duration over which grant funds can be obligated,M|1|X
+last_payment_dt,Date of the last payment the grantee received; date format YYYY-MM-DD,2026-09-02|2026-10-07|2026-06-15
+individuals_target,Targeted count of individuals the grant intends to reach,138|98|155
+individuals_served,Individuals reached to date under the grant,90|95|50
+income_level,Income category of the people the grant is designed for,VLI|LI|ELI
+units_supported,Number of housing units the grant supports,138|69|41
+coverage_cd,Code for the size of the area served by the grant,C|M|X
+rpt_status,Reporting standing showing if required performance reports are current,OK|LATE|MISS
+last_perf_rpt_dt,Date the latest performance report arrived; date format YYYY-MM-DD,2026-09-30|2025-10-07|2026-03-27
+outcome_pct,Percent of the grant's targeted outcome that has been achieved; stored as a percent number,87.4|86.4|89.3
+audit_req,Indicator that the grantee is subject to a single audit requirement,0|1
+site_visit_dt,Date of the most recent site visit by agency staff; date format YYYY-MM-DD,2026-11-06|2026-10-31|2026-11-12
+open_findings,Number of findings from reviews that remain open,0|1|2
+risk_score,Numeric or coded risk assessment for the grant or grantee,2|1|3
+nepa_status,NEPA review state for the grant,N|E|C
+prevailing_wage,Indicator of prevailing wage requirements on the grant,0|1
+grants_specialist,Specialist in grants management who handles the grant,R. Ellison|K. Ruiz|P. Costa
+src_sys,Source application that holds the record,CSGMS|GRANTTRACK
+del_flag,Deletion flag showing whether the source row is still active,0|1
+row_ver,Row version number maintained by the source system,0004|0005|0003

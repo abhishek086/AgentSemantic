@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecf-matcher"
+version = "0.1.0"
+description = "Semantic field matching with an Embedding Comparison Function (ECF)"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn"]
+
+[project.optional-dependencies]
+sbert = ["sentence-transformers"]
+dev = ["pytest"]
+
+[project.scripts]
+ecf-match = "ecf_matcher.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

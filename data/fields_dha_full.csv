@@ -1,0 +1,86 @@
+name,definition,examples
+source_department,Code of the department that owns this record,DHA
+award_id,Award number assigned by the Department of Housing Assistance when the award was made,DHA-2024-00117|DHA-2024-00152|DHA-2023-00431
+fiscal_year,Federal fiscal year in which the award falls,FY2024|FY2025|FY2023
+award_type,Type of funding instrument used for the award,Grant|Formula Grant|Cooperative Agreement
+program_code,Code of the housing program that funds the award,HA-101|HA-205|HA-220
+program_name,Title of the program funding the award,Emergency Rental Assistance|Public Housing Capital Fund|Community Development Support
+project_summary,Short narrative describing what the funded project will do,Eviction prevention and rent arrears support|Short-term rental subsidies for low-income renters|Roof and boiler replacement at public housing developments
+recipient_uei,Unique entity identifier issued to the recipient through SAM.gov registration,L1FT4AD2RYXM|SWZAMFRY3GU7|C6PDRXRDCS2N
+recipient_name,Registered legal name of the recipient organization,STONE HEIGHTS HOUSING RESOURCE CENTER|FAIRVIEW FAMILY SUPPORT CENTER|HERON GROVE LEGAL AID SOCIETY
+recipient_type,"Organization type of the recipient, such as nonprofit or local government",Nonprofit|Local Government|Tribal
+recipient_tin,Federal tax identification number (EIN) of the recipient,984742257|984095076|985658301
+recipient_address,Street line of the recipient's mailing address,10 E King Pl|3761 Sunset Pl|4692 N Maple Way
+recipient_city,City in the recipient's address,Madison|Eastwood|Arlington
+recipient_state,Two-letter state or territory abbreviation of the recipient address,TX|CA|OH
+recipient_zip,Five-digit ZIP code of the recipient address,80312|15469|85099
+county_fips,Five-digit FIPS code identifying the recipient's county,06059|08031|06001
+cong_dist,Congressional district that contains the recipient,TX-AL|CA-AL|FL-AL
+recipient_contact,Name of the main point of contact at the recipient organization,"Brightwater, Hector|Larsen, Dana|Moreno, Bianca"
+recipient_email,Email address of the recipient's main point of contact,b.ibrahim@stoneheightshrc.example|m.tate@fairviewfsc.example|l.brightwater@herongrovelas.example
+recipient_phone,Telephone number of the recipient's main point of contact,(203) 555-0146|(502) 555-0153|(212) 555-0165
+sam_status,Current SAM registration state of the recipient as of the extract date,ACTIVE|EXPIRED|SUSPENDED
+award_date,Calendar date on which the award was issued; date format MM/DD/YYYY,05/01/2024|05/09/2024|08/23/2023
+period_start,First day of the award's period of performance; date format MM/DD/YYYY,06/01/2024|05/01/2024|09/01/2024
+period_end,Last day of the award's period of performance; date format MM/DD/YYYY,10/31/2025|04/30/2025|08/31/2026
+award_status,Present status of the award in the department's system,CLOSED|OPEN|TERMINATED
+obligated_amount_usd,Total amount of federal money obligated to the award; reported in US dollars,240000|130000|200000
+disbursed_to_date_usd,Running total of funds paid out on the award so far; reported in US dollars,240000|250000|160000
+match_amount_usd,Dollar value of the recipient's committed matching contribution; reported in US dollars,0|20000|14000
+indirect_rate,Indirect cost rate that applies to the award; stored as a fraction,0.100|0.105|0.000
+competitive_flag,Flag showing whether the award was competed,Y|N
+mod_count,Count of modifications made to the award since it was issued,0|1|2
+closeout_dt,Day the award was formally closed out; date format MM/DD/YYYY,09/01/2024|09/23/2025|10/24/2026
+term_reason,Explanation recorded when an award is terminated early,Failure to meet milestones|Grantee withdrew|Funds no longer available
+site_state,State in which the funded activity takes place,TX|CA|OH
+tas,Treasury Account Symbol of the account that pays for the award,099-2024/2026-0101-000|099-2023/2025-0101-000|099-2025/2027-0101-000
+obj_class,Object class code from OMB used to categorize the spending,41.0
+bpa,Budget program and activity line the award is charged to,HA-BPA-02|HA-BPA-05|HA-BPA-11
+org_code,Internal organizational code to which the award's costs are charged,HA-OPS-12|HA-OPS-21|HA-OPS-40
+funds_expire,Final date on which the award's funds can still be obligated; date format MM/DD/YYYY,09/30/2026|09/30/2025|09/30/2027
+vendor_no,Vendor number under which the recipient is paid in the payment system,V936378|V088307|V977787
+obl_doc,Number of the obligation document that committed the award funds,OB-24-00117|OB-24-00152|OB-23-00431
+program_officer,Department employee responsible for managing the award,C. Grayson|G. Landry|O. Hart
+po_emp_id,Employee ID of the department's program officer,E10331|E10417|E10456
+po_email,Official email of the program officer,c.grayson@dha.example|g.landry@dha.example|o.hart@dha.example
+created_at,"Timestamp showing when the source record was first created; date format MM/DD/YYYY HH:MM, local time, no zone",03/09/2025 02:35|03/09/2025 02:55|03/09/2025 02:18
+updated_at,"Timestamp of the most recent change to the source record; date format MM/DD/YYYY HH:MM, local time, no zone",11/11/2026 15:58|11/11/2026 10:00|11/11/2026 14:21
+recipient_url,Website address of the recipient,https://www.highlandhara.example|https://www.northfieldha.example|https://www.lakelandha.example
+aor_name,Authorized organizational representative who can sign for the recipient,"Eastman, Omar|Landry, Glenn|Fitzgerald, Luis"
+sam_expiry_dt,Day on which the recipient's SAM registration lapses; date format MM/DD/YYYY,01/28/2027|10/23/2027|01/02/2027
+fy_end_mo,Number of the month in which the recipient's fiscal year closes,6|9|12
+project_title,Brief title given to the funded project,Highland Capital Improvements FY2025|Georgetown Capital Improvements FY2024|Dayton Capital Improvements FY2023
+nofo_no,Notice of funding opportunity the award responds to,HA-NOFO-2024-010|HA-NOFO-2024-002|HA-NOFO-2024-011
+app_recv_dt,Day the recipient's application arrived; date format MM/DD/YYYY,09/27/2023|01/21/2024|11/10/2023
+recipient_role,Indicates whether the recipient is the prime recipient or a subrecipient,PRIME|SUB
+award_action,"Type of action taken on the award, such as new or continuation",NEW|CONT|SUPP
+prior_award_id,Number of the earlier award that this one follows on from,DHA-2024-00152|DHA-2020-00442|DHA-2022-00493
+activity_type,Primary kind of activity the award pays for,RENTAL|CAPITAL|COMMDEV
+payment_method,Method used to pay award funds to the recipient,ACH-REIMB|ACH-ADV|CHECK
+report_freq,Required frequency of the recipient's progress reports,QUARTERLY|ANNUAL|SEMIANNUAL
+closeout_stage,How far along the closeout of the award is,COMPLETE|NOT STARTED|IN PROGRESS
+total_project_cost_usd,Combined federal award and recipient match for the whole project; reported in US dollars,264000|220000|215000
+unexpended_usd,Portion of the obligation that has not yet been paid out; reported in US dollars,0|14400|7000
+deobligated_usd,Obligated funds that were later cancelled and returned; reported in US dollars,0|7000|14400
+program_income_usd,Revenue the recipient has earned through the funded activity; reported in US dollars,0|2000|1400
+indirect_base,Base of costs to which the indirect rate is applied,Modified Total Direct Costs|Total Direct Costs|De Minimis
+fund_type,Length of time the award's funds stay available for obligation,MULTI|ANNUAL|NOYEAR
+last_draw_dt,Day of the recipient's latest drawdown of funds; date format MM/DD/YYYY,06/27/2026|10/01/2026|10/30/2026
+households_target,Planned number of households the award is meant to help,54|45|39
+households_served,Households helped so far under the award,15|30|19
+ami_target,Area-median-income band that the award targets,80|50|30
+housing_units,Count of housing units helped or kept stable by the award,15|27|20
+service_area,Extent of the geography the award's services cover,COUNTY|CITY|MULTI
+compliance_status,Whether the recipient has delivered its performance reports on schedule,COMPLIANT|LATE|DELINQUENT
+last_rpt_dt,Day the most recent performance report was received; date format MM/DD/YYYY,09/30/2026|05/06/2026|12/13/2025
+outcome_ratio,Proportion of planned outcomes that have been met; stored as a fraction,0.86|0.92|0.87
+single_audit_flag,Flag showing the recipient needs a single audit,N|Y
+last_monitor_dt,Day of the latest monitoring review or on-site visit; date format MM/DD/YYYY,10/20/2026|11/12/2026|11/02/2026
+findings_open,Count of monitoring findings still unresolved,0|1|2
+risk_level,Risk rating given to the award or recipient,LOW|MEDIUM|HIGH
+env_review,Where the award's required environmental review currently stands,EXEMPT|NOT REQUIRED|COMPLETE
+davis_bacon_flag,Marks whether Davis-Bacon prevailing wage rules apply to the award,N|Y
+grants_mgr,Grants management specialist assigned to administer the award,T. Brennan|G. Sandoval|I. Tanaka
+src_system,Name of the system the record was extracted from,HAMS|HAMS-LEGACY
+rec_status,Record state: active or deleted,A|D
+rec_version,Version counter of the source record,4|5|3
